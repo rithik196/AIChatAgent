@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Finance Agent",
     short_name: "Finance Agent",
     description: "Agentic Customer Journey",
-    start_url: "/customer_agent/",
+    start_url: "/customer_agent/login",
     scope: "/customer_agent/",
     display: "standalone",
     background_color: "#ffffff",
