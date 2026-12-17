@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { ImportantText } from "../shared/ImportantText";
+import { h3 } from "framer-motion/m";
 
 interface DisbursementWidgetProps {
   data?: {
@@ -67,9 +68,12 @@ export function DisbursementWidget({ data }: DisbursementWidgetProps) {
         className="px-5 py-3.5 rounded-[16px] rounded-bl-none shadow-sm type-body-md-strong text-[14px] leading-relaxed text-slate-900"
         style={{ backgroundImage: "linear-gradient(90deg, #EBF4F5 0%, #B9DCF2 100%)" }}
       >
-        <p className="font-bold text-[15px]">Congratulations, {customerName}!</p>
+        <p className="font-bold text-[15px]">Congratulations!</p>
+       
         <p className="mt-1">
-          Your Personal Finance has been successfully disbursed. Here are your complete details for your records
+          Your Personal Finance application has successfully completed the final verification process.
+          As part of our financing process, a 24-hour cooling-off period will now apply before your finance amount is disbursed.
+          Once this period is completed, we will automatically initiate the disbursement to your registered bank account.
         </p>
       </div>
 
@@ -89,8 +93,8 @@ export function DisbursementWidget({ data }: DisbursementWidgetProps) {
             <p className="journey-value">{reference}</p>
           </div>
           <div>
-            <p className="journey-label">Disbursement Date</p>
-            <p className="journey-value">{date}</p>
+            <p className="journey-label">Disbursement Initiation</p>
+            <p className="journey-value">{new Date(Date.now() + 24 * 60 * 60 * 1000).toLocaleDateString()}</p>
           </div>
           <div>
             <p className="journey-label">Finance Amount</p>
@@ -139,9 +143,11 @@ export function DisbursementWidget({ data }: DisbursementWidgetProps) {
         className="px-5 py-3.5 rounded-[16px] rounded-bl-none shadow-sm type-body-md-strong text-[14px] leading-relaxed text-slate-900"
         style={{ backgroundImage: "linear-gradient(90deg, #EBF4F5 0%, #B9DCF2 100%)" }}
       >
-        <h3 className="font-bold text-[15px]">Congratulations! Your Cash Finance has been successfully disbursed.</h3>
-        <p>Your Welcome Letter and repayment schedule have been sent to your registered email address and are also available in the app under <b> My Finance {">"} Active Agreements.</b></p>
-        <p className="mt-4">You can view your finance details, track repayments, download documents, and manage your agreement anytime through the app.</p>
+            <h3 className="font-bold text-[15px]">Congratulations! </h3>
+        <p>Your Cash Finance application has been successfully verified and approved.</p>
+        <p>Your finance is now subject to a mandatory 24-hour cooling-off period.</p>
+        <p>Disbursement will be automatically initiated once this period is completed.</p>
+        <p>We will notify you when the disbursement is initiated.</p>
       </div>
 
       <div 
